@@ -48,7 +48,9 @@ body.fechado { overflow: hidden; }
 #texto-abertura { font-size: 1.1rem; color: var(--suave); letter-spacing: 1px; }
 
 /* Conteúdo */
-main { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 40px 16px 60px; }
+main { position: relative; z-index: 1; max-width: 480px; margin: 0 auto;
+  /* em tela cheia, o conteúdo desvia da hora/bateria e da barrinha de baixo do celular */
+  padding: calc(40px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(60px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .topo { text-align: center; margin-bottom: 28px; animation: surgir 1s; }
 .nomes { color: var(--suave); text-transform: uppercase; letter-spacing: 3px; font-size: .8rem; }
 h1 { font-family: "Great Vibes", cursive; font-weight: 400; font-size: 4rem; color: var(--cor); line-height: 1.2; text-shadow: 0 0 20px rgba(77,148,255,.5); }
